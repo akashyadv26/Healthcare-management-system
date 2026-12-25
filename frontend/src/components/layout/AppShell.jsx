@@ -33,6 +33,7 @@ export default function AppShell({ children }) {
     { to: '/app/patients', label: t('nav.patients'), icon: Users, show: hasPermission('patient:read') },
     { to: '/app/doctors', label: 'Doctors', icon: UserCog, show: hasPermission('doctor:read') },
     { to: '/app/appointments', label: t('nav.appointments'), icon: CalendarClock, show: hasPermission('appointment:read') },
+    { to: '/app/operations', label: 'Lab, Billing & Alerts', icon: Settings, show: hasPermission('billing:read') || hasPermission('lab:read') || hasPermission('notification:read') },
     { to: '/app/services-pricing', label: 'Services & Pricing', icon: Settings, show: hasPermission('pricing:read') },
     { to: '/app/website', label: t('nav.publicWebsite'), icon: Globe, show: hasPermission('content:read') },
     { to: '/app/organizations', label: t('nav.organizations'), icon: Building2, show: hasPermission('org:read') },

@@ -18,6 +18,7 @@ import WebsiteContentPage from './pages/admin/WebsiteContentPage';
 import PatientsPage from './pages/clinical/PatientsPage';
 import DoctorsPage from './pages/clinical/DoctorsPage';
 import AppointmentsPage from './pages/clinical/AppointmentsPage';
+import OperationsPage from './pages/operations/OperationsPage';
 import UnauthorizedPage from './pages/errors/UnauthorizedPage';
 import NotFoundPage from './pages/errors/NotFoundPage';
 
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/app/patients" element={<ProtectedRoute requiredPermission="patient:read"><PatientsPage /></ProtectedRoute>} />
           <Route path="/app/doctors" element={<ProtectedRoute requiredPermission="doctor:read"><DoctorsPage /></ProtectedRoute>} />
           <Route path="/app/appointments" element={<ProtectedRoute requiredPermission="appointment:read"><AppointmentsPage /></ProtectedRoute>} />
+          <Route path="/app/operations" element={<ProtectedRoute><OperationsPage /></ProtectedRoute>} />
           <Route path="/app/services-pricing" element={<ProtectedRoute requiredPermission="pricing:read"><ServicesPricingPage /></ProtectedRoute>} />
           <Route path="/app/website" element={<ProtectedRoute requiredPermission="content:read"><WebsiteContentPage /></ProtectedRoute>} />
           <Route path="/app/organizations" element={<ProtectedRoute requiredPermission="org:read"><OrganizationsPage /></ProtectedRoute>} />

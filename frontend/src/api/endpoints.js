@@ -121,6 +121,20 @@ export const appointmentApi = {
   updateStatus: (id, status) => apiClient.patch(`/appointments/${id}/status`, { status }).then((r) => r.data.data),
 };
 
+export const labApi = {
+  listTests: () => apiClient.get('/lab/tests').then((r) => r.data.data),
+  listRequests: () => apiClient.get('/lab/requests').then((r) => r.data.data),
+};
+
+export const billingApi = {
+  listInvoices: () => apiClient.get('/invoices').then((r) => r.data.data),
+  recordPayment: (id, payload) => apiClient.post(`/invoices/${id}/payments`, payload).then((r) => r.data.data),
+};
+
+export const notificationApi = {
+  list: () => apiClient.get('/notifications').then((r) => r.data.data),
+};
+
 export function extractApiError(error, fallbackMessage) {
   const data = error?.response?.data;
   if (!data) {
