@@ -1,0 +1,17 @@
+logging:
+  level:
+    root: INFO
+    com.openhcms: INFO
+    org.springframework.security: WARN
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:false}
+  swagger-ui:
+    enabled: ${SPRINGDOC_ENABLED:false}
+
+openhcms:
+  security:
+    bcrypt-strength: 12
+    rate-limit:
+      enabled: true

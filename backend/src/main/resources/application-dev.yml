@@ -1,0 +1,15 @@
+logging:
+  level:
+    root: INFO
+    com.openhcms: DEBUG
+    org.springframework.security: INFO
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+openhcms:
+  security:
+    bcrypt-strength: 10

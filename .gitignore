@@ -1,0 +1,25 @@
+# Build & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Environment & secrets
+.env
+*.env
+!.env.example
+deployment/.env
+!deployment/.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs & local uploads
+*.log
+logs/
+uploads/
+storage/
