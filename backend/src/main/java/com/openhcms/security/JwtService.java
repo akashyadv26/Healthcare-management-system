@@ -30,25 +30,13 @@ public class JwtService {
     private final Clock clock;
 
     public JwtService(AppProperties appProperties, Clock clock) {
-        this(appProperties, clock, false);
-    }
-
-    @org.springframework.beans.factory.annotation.Autowired
-    public JwtService(AppProperties appProperties, Clock clock,
-                      @org.springframework.beans.factory.annotation.Value("${openhcms.jwt.ephemeral-demo-key:false}") boolean ephemeralDemoKey) {
         String secret = appProperties.getJwt().getSecret();
-        byte[] keyBytes;
-        if ((secret == null || secret.isBlank()) && ephemeralDemoKey) {
-            keyBytes = new byte[48];
-            new java.security.SecureRandom().nextBytes(keyBytes);
-        } else if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException(
                     "JWT secret (JWT_SECRET / openhcms.jwt.secret) must be configured with at least 32 bytes"
             );
-        } else {
-            keyBytes = secret.getBytes(StandardCharsets.UTF_8);
         }
-        this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.issuer = appProperties.getJwt().getIssuer();
         this.accessTokenExpirationMs = appProperties.getJwt().getAccessTokenExpirationMs();
         this.clock = clock;
