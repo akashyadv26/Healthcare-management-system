@@ -71,6 +71,40 @@ export const auditApi = {
   listLogs: (params) => apiClient.get('/audit-logs', { params }).then((r) => r.data.data),
 };
 
+export const serviceApi = {
+  list: () => apiClient.get('/services').then((r) => r.data.data),
+  create: (payload) => apiClient.post('/services', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/services/${id}`, payload).then((r) => r.data.data),
+  upsertTranslation: (id, payload) => apiClient.put(`/services/${id}/translations`, payload).then((r) => r.data.data),
+};
+
+export const pricingApi = {
+  list: () => apiClient.get('/pricing').then((r) => r.data.data),
+  history: (id) => apiClient.get(`/pricing/${id}/history`).then((r) => r.data.data),
+  create: (payload) => apiClient.post('/pricing', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/pricing/${id}`, payload).then((r) => r.data.data),
+  publish: (id, published) => apiClient.patch(`/pricing/${id}/publish`, { published }).then((r) => r.data.data),
+};
+
+export const contentApi = {
+  listPages: () => apiClient.get('/pages').then((r) => r.data.data),
+  createPage: (payload) => apiClient.post('/pages', payload).then((r) => r.data.data),
+  upsertTranslation: (id, payload) => apiClient.put(`/pages/${id}/translations`, payload).then((r) => r.data.data),
+  publishPage: (id, published) => apiClient.patch(`/pages/${id}/publish`, { published }).then((r) => r.data.data),
+};
+
+export const complianceApi = {
+  list: () => apiClient.get('/compliance').then((r) => r.data.data),
+  create: (payload) => apiClient.post('/compliance', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/compliance/${id}`, payload).then((r) => r.data.data),
+};
+
+export const publicApi = {
+  getProfile: (slug) => apiClient.get(`/public/${slug}/profile`).then((r) => r.data.data),
+  getPages: (slug, lang = 'en') => apiClient.get(`/public/${slug}/pages`, { params: { lang } }).then((r) => r.data.data),
+  getPrices: (slug, lang = 'en') => apiClient.get(`/public/${slug}/prices`, { params: { lang } }).then((r) => r.data.data),
+};
+
 export function extractApiError(error, fallbackMessage) {
   const data = error?.response?.data;
   if (!data) {

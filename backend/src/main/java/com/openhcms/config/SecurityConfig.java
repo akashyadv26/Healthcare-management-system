@@ -66,6 +66,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/v1/health",
                                 "/api/v1/meta/languages",
+                                "/api/v1/public/**",
                                 "/api/v1/setup/status",
                                 "/api/v1/setup/initialize",
                                 "/api/v1/auth/login",

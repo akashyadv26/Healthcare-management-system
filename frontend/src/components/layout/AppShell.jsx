@@ -33,6 +33,8 @@ export default function AppShell({ children }) {
     { to: '/app/organizations', label: t('nav.organizations'), icon: Building2, show: hasPermission('org:read') },
     { to: '/app/branches', label: 'Branches', icon: GitBranch, show: hasPermission('branch:read') },
     { to: '/app/users', label: 'Users', icon: UserCog, show: hasPermission('user:read') },
+    { to: '/app/services-pricing', label: 'Services & Pricing', icon: Settings, show: hasPermission('pricing:read') },
+    { to: '/app/website', label: t('nav.publicWebsite'), icon: Globe, show: hasPermission('content:read') },
     { to: '/app/settings', label: 'Settings', icon: Settings, show: hasPermission('settings:read') },
     { to: '/app/rbac', label: t('nav.rolesPermissions'), icon: ShieldCheck, show: hasPermission('role:read') },
     { to: '/app/audit-logs', label: t('nav.auditLogs'), icon: ScrollText, show: hasPermission('audit:read') },
@@ -40,7 +42,6 @@ export default function AppShell({ children }) {
   ].filter((item) => item.show);
 
   const plannedItems = [
-    { label: t('nav.publicWebsite'), phase: 'P3', icon: Globe },
     { label: t('nav.patients'), phase: 'P4', icon: Users },
     { label: t('nav.appointments'), phase: 'P4', icon: CalendarClock },
   ];
