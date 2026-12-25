@@ -2,7 +2,7 @@
 
 An open-source, self-hostable Hospital and Clinic Management System (HCMS) built for hospitals, private clinics, nursing homes, diagnostic centres, dental clinics, physiotherapy centres, and multi-speciality clinics — designed with special consideration for **Maharashtra, India**, multilingual public healthcare information (**Marathi**, **Hindi**, **English**), transparent pricing, and configurable regulatory compliance.
 
-> **Current Status:** **Phase 1 — Foundation** is implemented and tested. Phases 2–7 (Organization Admin CRUD, Multilingual Public Website & Pricing Transparency, Clinical Modules, Lab/Pharmacy/Billing, Reports/DPDP, Production Release) are planned incrementally. See [docs/ROADMAP.md](./docs/ROADMAP.md).
+> **Current Status:** **v1.0.0 — All 7 phases (Foundation, Organization Management, Multilingual Website & Pricing, Core Clinical, Operations, Reports/Documents/DPDP, and Production Packaging)** are implemented and verified with automated tests. See [docs/ROADMAP.md](./docs/ROADMAP.md) and [docs/CHANGELOG.md](./docs/CHANGELOG.md).
 
 ## Key Features
 
