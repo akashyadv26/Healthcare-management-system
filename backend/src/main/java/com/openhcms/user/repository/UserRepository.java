@@ -32,4 +32,15 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmailIgnoreCase(String email);
 
     long countByPlatformAdminTrueAndDeletedAtIsNull();
+
+    @Query("""
+            SELECT DISTINCT u FROM User u
+            LEFT JOIN FETCH u.organization
+            LEFT JOIN FETCH u.defaultBranch
+            LEFT JOIN FETCH u.roles r
+            LEFT JOIN FETCH r.permissions
+            WHERE u.organization.id = :orgId AND u.deletedAt IS NULL
+            ORDER BY u.fullName ASC
+            """)
+    java.util.List<User> findAllWithAccessByOrganizationId(@Param("orgId") Long organizationId);
 }

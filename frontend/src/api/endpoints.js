@@ -27,6 +27,44 @@ export const authApi = {
 export const rbacApi = {
   listRoles: () => apiClient.get('/rbac/roles').then((r) => r.data.data),
   listPermissions: () => apiClient.get('/rbac/permissions').then((r) => r.data.data),
+  createRole: (payload, organizationId) =>
+    apiClient
+      .post('/rbac/roles', payload, { params: organizationId ? { organizationId } : undefined })
+      .then((r) => r.data.data),
+  updateRolePermissions: (id, permissionCodes) =>
+    apiClient.put(`/rbac/roles/${id}/permissions`, { permissionCodes }).then((r) => r.data.data),
+};
+
+export const organizationApi = {
+  list: () => apiClient.get('/organizations').then((r) => r.data.data),
+  getCurrent: () => apiClient.get('/organizations/current').then((r) => r.data.data),
+  create: (payload) => apiClient.post('/organizations', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/organizations/${id}`, payload).then((r) => r.data.data),
+  updateStatus: (id, status) =>
+    apiClient.patch(`/organizations/${id}/status`, { status }).then((r) => r.data.data),
+};
+
+export const branchApi = {
+  list: (organizationId) =>
+    apiClient
+      .get('/branches', { params: organizationId ? { organizationId } : undefined })
+      .then((r) => r.data.data),
+  create: (payload) => apiClient.post('/branches', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/branches/${id}`, payload).then((r) => r.data.data),
+  remove: (id) => apiClient.delete(`/branches/${id}`).then((r) => r.data),
+};
+
+export const settingsApi = {
+  list: () => apiClient.get('/settings').then((r) => r.data.data),
+  upsert: (settings) => apiClient.put('/settings', { settings }).then((r) => r.data.data),
+};
+
+export const userApi = {
+  list: () => apiClient.get('/users').then((r) => r.data.data),
+  create: (payload) => apiClient.post('/users', payload).then((r) => r.data.data),
+  update: (id, payload) => apiClient.put(`/users/${id}`, payload).then((r) => r.data.data),
+  updateStatus: (id, active) =>
+    apiClient.patch(`/users/${id}/status`, { active }).then((r) => r.data.data),
 };
 
 export const auditApi = {
