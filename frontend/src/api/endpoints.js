@@ -105,6 +105,22 @@ export const publicApi = {
   getPrices: (slug, lang = 'en') => apiClient.get(`/public/${slug}/prices`, { params: { lang } }).then((r) => r.data.data),
 };
 
+export const patientApi = {
+  list: (q) => apiClient.get('/patients', { params: q ? { q } : undefined }).then((r) => r.data.data),
+  create: (payload) => apiClient.post('/patients', payload).then((r) => r.data.data),
+};
+
+export const doctorApi = {
+  list: () => apiClient.get('/doctors').then((r) => r.data.data),
+  create: (payload) => apiClient.post('/doctors', payload).then((r) => r.data.data),
+};
+
+export const appointmentApi = {
+  list: () => apiClient.get('/appointments').then((r) => r.data.data),
+  book: (payload) => apiClient.post('/appointments', payload).then((r) => r.data.data),
+  updateStatus: (id, status) => apiClient.patch(`/appointments/${id}/status`, { status }).then((r) => r.data.data),
+};
+
 export function extractApiError(error, fallbackMessage) {
   const data = error?.response?.data;
   if (!data) {

@@ -30,21 +30,21 @@ export default function AppShell({ children }) {
 
   const navItems = [
     { to: '/app', label: t('nav.overview'), icon: LayoutDashboard, end: true, show: true },
+    { to: '/app/patients', label: t('nav.patients'), icon: Users, show: hasPermission('patient:read') },
+    { to: '/app/doctors', label: 'Doctors', icon: UserCog, show: hasPermission('doctor:read') },
+    { to: '/app/appointments', label: t('nav.appointments'), icon: CalendarClock, show: hasPermission('appointment:read') },
+    { to: '/app/services-pricing', label: 'Services & Pricing', icon: Settings, show: hasPermission('pricing:read') },
+    { to: '/app/website', label: t('nav.publicWebsite'), icon: Globe, show: hasPermission('content:read') },
     { to: '/app/organizations', label: t('nav.organizations'), icon: Building2, show: hasPermission('org:read') },
     { to: '/app/branches', label: 'Branches', icon: GitBranch, show: hasPermission('branch:read') },
     { to: '/app/users', label: 'Users', icon: UserCog, show: hasPermission('user:read') },
-    { to: '/app/services-pricing', label: 'Services & Pricing', icon: Settings, show: hasPermission('pricing:read') },
-    { to: '/app/website', label: t('nav.publicWebsite'), icon: Globe, show: hasPermission('content:read') },
     { to: '/app/settings', label: 'Settings', icon: Settings, show: hasPermission('settings:read') },
     { to: '/app/rbac', label: t('nav.rolesPermissions'), icon: ShieldCheck, show: hasPermission('role:read') },
     { to: '/app/audit-logs', label: t('nav.auditLogs'), icon: ScrollText, show: hasPermission('audit:read') },
     { to: '/app/account', label: t('nav.account'), icon: KeyRound, show: true },
   ].filter((item) => item.show);
 
-  const plannedItems = [
-    { label: t('nav.patients'), phase: 'P4', icon: Users },
-    { label: t('nav.appointments'), phase: 'P4', icon: CalendarClock },
-  ];
+  const plannedItems = [];
 
   async function handleLogout() {
     await logout(false);
